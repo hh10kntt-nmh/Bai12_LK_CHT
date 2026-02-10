@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hóa Học 10 - Bài 12: Liên Kết Cộng Hóa Trị</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .tab-btn.active { color: #2563eb; border-bottom: 4px solid #2563eb; background-color: #eff6ff; }
+        .hidden { display: none; }
+        .animate-fade-in { animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        /* Smooth transitions for SVG elements */
+        circle, text, rect, g { transition: all 0.7s ease-in-out; }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-100 text-gray-800 pb-12">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-blue-700 to-cyan-600 text-white p-6 shadow-lg">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-3xl font-bold mb-2">Hóa học 10_KNTT - Bài 12. Liên kết Cộng hóa trị</h1>
+            <p class="opacity-90 text-lg">GV Nguyễn Mạnh Hưng, trường THPT Trại Cau</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <div class="bg-white shadow sticky top-0 z-20">
+        <div class="max-w-4xl mx-auto flex overflow-x-auto" id="nav-tabs">
+            <button onclick="switchTab('theory')" class="tab-btn active flex items-center px-6 py-4 font-medium transition-colors whitespace-nowrap text-blue-600 border-b-4 border-blue-600 bg-blue-50" id="btn-theory">
+                <i data-lucide="book-open" class="mr-2 w-5 h-5"></i> Lý thuyết
+            </button>
+            <button onclick="switchTab('sim')" class="tab-btn flex items-center px-6 py-4 font-medium transition-colors whitespace-nowrap text-gray-500 hover:text-gray-700 hover:bg-gray-50" id="btn-sim">
+                <i data-lucide="activity" class="mr-2 w-5 h-5"></i> Mô phỏng
+            </button>
+            <button onclick="switchTab('calc')" class="tab-btn flex items-center px-6 py-4 font-medium transition-colors whitespace-nowrap text-gray-500 hover:text-gray-700 hover:bg-gray-50" id="btn-calc">
+                <i data-lucide="calculator" class="mr-2 w-5 h-5"></i> Tính độ phân cực
+            </button>
+            <button onclick="switchTab('quiz')" class="tab-btn flex items-center px-6 py-4 font-medium transition-colors whitespace-nowrap text-gray-500 hover:text-gray-700 hover:bg-gray-50" id="btn-quiz">
+                <i data-lucide="check-circle" class="mr-2 w-5 h-5"></i> Luyện tập
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto mt-8 px-4">
+        
+        <!-- Tab: Lý Thuyết -->
+        <div id="tab-theory" class="section-content animate-fade-in">
+            <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500 mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">1. Khái niệm cơ bản</h2>
+                <ul class="list-disc list-inside space-y-2 text-gray-700">
+                    <li><strong>Liên kết cộng hóa trị:</strong> Hình thành bằng việc <i>dùng chung</i> cặp electron.</li>
+                    <li><strong>Quy tắc Octet:</strong> Các nguyên tử có xu hướng đạt 8e lớp ngoài cùng (giống khí hiếm).</li>
+                </ul>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div class="bg-white p-4 rounded-lg shadow hover:shadow-lg transition">
+                    <div class="text-3xl font-bold text-center text-blue-600 mb-2">-</div>
+                    <h3 class="font-bold text-center">Liên kết Đơn</h3>
+                    <p class="text-sm text-center text-gray-500 mt-1">Dùng chung 1 cặp e</p>
+                    <p class="text-xs text-center text-gray-400 mt-1">(Ví dụ: Cl₂, HCl)</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow hover:shadow-lg transition">
+                    <div class="text-3xl font-bold text-center text-green-600 mb-2">=</div>
+                    <h3 class="font-bold text-center">Liên kết Đôi</h3>
+                    <p class="text-sm text-center text-gray-500 mt-1">Dùng chung 2 cặp e</p>
+                    <p class="text-xs text-center text-gray-400 mt-1">(Ví dụ: O₂, CO₂)</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow hover:shadow-lg transition">
+                    <div class="text-3xl font-bold text-center text-red-600 mb-2">≡</div>
+                    <h3 class="font-bold text-center">Liên kết Ba</h3>
+                    <p class="text-sm text-center text-gray-500 mt-1">Dùng chung 3 cặp e</p>
+                    <p class="text-xs text-center text-gray-400 mt-1">(Ví dụ: N₂)</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">2. Độ âm điện & Loại liên kết</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-100 border-b">
+                                <th class="p-3 font-semibold">Hiệu độ âm điện (Δχ)</th>
+                                <th class="p-3 font-semibold">Loại liên kết</th>
+                                <th class="p-3 font-semibold">Ví dụ</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y">
+                            <tr>
+                                <td class="p-3">0 ≤ Δχ < 0.4</td>
+                                <td class="p-3 text-green-700 font-medium">Cộng hóa trị không phân cực</td>
+                                <td class="p-3">Cl₂, H₂, N₂</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3">0.4 ≤ Δχ < 1.7</td>
+                                <td class="p-3 text-orange-600 font-medium">Cộng hóa trị phân cực</td>
+                                <td class="p-3">HCl, HBr</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3">Δχ ≥ 1.7</td>
+                                <td class="p-3 text-red-600 font-medium">Liên kết Ion</td>
+                                <td class="p-3">NaCl, MgO</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-4 p-3 bg-yellow-50 text-yellow-800 text-sm rounded flex items-start">
+                    <i data-lucide="info" class="mt-0.5 mr-2 w-4 h-4 flex-shrink-0"></i>
+                    Lưu ý: Ranh giới giữa các loại liên kết chỉ mang tính tương đối.
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Mô phỏng SVG -->
+        <div id="tab-sim" class="section-content hidden animate-fade-in">
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-bold text-blue-800 mb-4 flex items-center">
+                    <i data-lucide="atom" class="mr-2"></i> Mô phỏng sự tạo thành liên kết
+                </h3>
+                
+                <!-- Molecule Selectors -->
+                <div class="flex gap-4 mb-6" id="molecule-buttons">
+                    <!-- Buttons will be injected by JS -->
+                </div>
+
+                <!-- SVG Container -->
+                <div class="bg-slate-50 border rounded-xl flex flex-col items-center justify-center p-4 relative overflow-hidden min-h-[300px]">
+                    <div id="svg-wrapper" class="w-full flex justify-center">
+                        <!-- SVG will be injected here -->
+                    </div>
+                    
+                    <!-- Controls -->
+                    <div class="text-center space-y-4 mt-4 z-10 w-full">
+                        <p id="sim-status-text" class="text-lg font-medium text-gray-700 h-8"></p>
+                        
+                        <div class="flex gap-4 justify-center">
+                            <button id="btn-sim-prev" onclick="changeSimStep(-1)" class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400 disabled:opacity-50 transition">Quay lại</button>
+                            <button id="btn-sim-next" onclick="changeSimStep(1)" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50 transition shadow-lg">Tiếp tục</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="mt-6 p-4 bg-yellow-50 rounded border-l-4 border-yellow-500 text-sm">
+                    <h4 class="font-bold text-gray-800">Chú thích mô phỏng:</h4>
+                    <div class="flex flex-wrap gap-4 mt-2 mb-2">
+                        <div class="flex items-center"><div class="w-3 h-3 rounded-full bg-blue-600 mr-2"></div> Electron nguyên tử trái</div>
+                        <div class="flex items-center"><div class="w-3 h-3 rounded-full bg-red-600 mr-2"></div> Electron nguyên tử phải</div>
+                        <div class="flex items-center"><div class="w-4 h-4 border-2 border-dashed border-yellow-500 mr-2"></div> Vùng xen phủ</div>
+                    </div>
+                    <p id="sim-description" class="text-gray-600 mt-2"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Máy tính -->
+        <div id="tab-calc" class="section-content hidden animate-fade-in">
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-bold text-blue-800 mb-4 flex items-center">
+                    <i data-lucide="calculator" class="mr-2"></i> Dự đoán loại liên kết
+                </h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <div class="p-4 border rounded-lg bg-gray-50">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Nguyên tố 1</label>
+                        <select id="select-elem1" class="w-full p-2 border rounded border-gray-300" onchange="calculatePolarity()"></select>
+                    </div>
+                    <div class="p-4 border rounded-lg bg-gray-50">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Nguyên tố 2</label>
+                        <select id="select-elem2" class="w-full p-2 border rounded border-gray-300" onchange="calculatePolarity()"></select>
+                    </div>
+                </div>
+
+                <div class="text-center bg-blue-50 p-6 rounded-xl border border-blue-100">
+                    <p class="text-gray-500 mb-2">Hiệu độ âm điện (Δχ)</p>
+                    <div id="calc-diff" class="text-4xl font-bold text-blue-900 mb-2">0.00</div>
+                    <div id="calc-type" class="text-xl font-bold uppercase mb-4"></div>
+                    
+                    <!-- Scale Visualization -->
+                    <div class="relative h-4 bg-gray-300 rounded-full w-full max-w-lg mx-auto mt-6 mb-8">
+                        <div class="absolute top-0 left-0 h-full bg-green-400 rounded-l-full" style="width: 23%"></div>
+                        <div class="absolute top-0 left-[23%] h-full bg-orange-400" style="width: 76%"></div>
+                        <div class="absolute top-0 right-0 h-full bg-red-400 rounded-r-full" style="width: 50%"></div>
+                        
+                        <div class="absolute -top-6 left-[23%] text-xs font-bold text-gray-600">0.4</div>
+                        <div class="absolute -top-6 left-[70%] text-xs font-bold text-gray-600">1.7</div>
+                        
+                        <!-- Indicator -->
+                        <div id="calc-indicator" class="absolute -top-2 w-1 h-8 bg-black border border-white transition-all duration-500 ease-out" style="left: 0%"></div>
+                    </div>
+
+                    <p id="calc-advice" class="text-gray-700 italic border-t pt-4 border-blue-200"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Luyện tập -->
+        <div id="tab-quiz" class="section-content hidden animate-fade-in">
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold text-blue-800 flex items-center">
+                        <i data-lucide="check-circle" class="mr-2"></i> Luyện tập
+                    </h3>
+                    <button id="btn-reset-quiz" onclick="resetQuiz()" class="hidden flex items-center text-blue-600 hover:text-blue-800 font-semibold">
+                        <i data-lucide="refresh-cw" class="mr-1 w-4 h-4"></i> Làm lại
+                    </button>
+                </div>
+
+                <div id="quiz-container" class="space-y-8">
+                    <!-- Quiz questions injected here -->
+                </div>
+
+                <div id="quiz-footer" class="mt-8 text-center">
+                    <button onclick="submitQuiz()" class="px-8 py-3 bg-blue-600 text-white rounded-full font-bold shadow-lg hover:bg-blue-700 transform transition hover:-translate-y-1">
+                        Nộp bài & Xem kết quả
+                    </button>
+                </div>
+
+                <div id="quiz-result" class="hidden mt-8 p-6 bg-blue-50 rounded-xl text-center">
+                    <h4 class="text-2xl font-bold text-blue-900 mb-2">Kết quả của bạn</h4>
+                    <div id="quiz-score" class="text-4xl font-extrabold text-blue-600 mb-2"></div>
+                    <p id="quiz-feedback" class="text-gray-600"></p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+<script>
+    // --- DỮ LIỆU ---
+    const electronegativityData = {
+        H: 2.20, Li: 0.98, Be: 1.57, B: 2.04, C: 2.55, N: 3.04, O: 3.44, F: 3.98,
+        Na: 0.93, Mg: 1.31, Al: 1.61, Si: 1.90, P: 2.19, S: 2.58, Cl: 3.16,
+        K: 0.82, Ca: 1.00, Br: 2.96, I: 2.66
+    };
+
+    const molecules = {
+        'Cl2': { name: 'Chlorine (Cl₂)', type: 'Liên kết Đơn (-)', desc: 'Mỗi nguyên tử Cl có 7e hóa trị, cần thêm 1e. Chúng góp chung 1 cặp e.', atomSymbol: 'Cl', color: '#e0f2fe', stroke: '#0369a1', valence: 7, sharedCount: 1 },
+        'O2': { name: 'Oxygen (O₂)', type: 'Liên kết Đôi (=)', desc: 'Mỗi nguyên tử O có 6e hóa trị, cần thêm 2e. Chúng góp chung 2 cặp e.', atomSymbol: 'O', color: '#fee2e2', stroke: '#b91c1c', valence: 6, sharedCount: 2 },
+        'N2': { name: 'Nitrogen (N₂)', type: 'Liên kết Ba (≡)', desc: 'Mỗi nguyên tử N có 5e hóa trị, cần thêm 3e. Chúng góp chung 3 cặp e.', atomSymbol: 'N', color: '#dbeafe', stroke: '#1d4ed8', valence: 5, sharedCount: 3 }
+    };
+
+    const quizQuestions = [
+        { id: 1, question: "Nguyên tử Hydrogen (H) và Chlorine (Cl) kết hợp tạo thành HCl. Liên kết này có đặc điểm gì khác so với liên kết trong NaCl?", options: ["HCl là liên kết ion, NaCl là liên kết cộng hóa trị.", "HCl là liên kết cộng hóa trị phân cực, NaCl là liên kết ion.", "Cả hai đều là liên kết cộng hóa trị không phân cực.", "HCl là liên kết cộng hóa trị không phân cực, NaCl là liên kết ion."], correct: 1, explanation: "Hiệu độ âm điện của HCl là 0.96 (Phân cực), của NaCl là 2.23 (Ion)." },
+        { id: 2, question: "Dựa vào hiệu độ âm điện, liên kết trong phân tử MgCl₂ (Mg=1.31, Cl=3.16) thuộc loại nào?", options: ["Cộng hóa trị không phân cực", "Cộng hóa trị phân cực", "Liên kết Ion", "Liên kết kim loại"], correct: 2, explanation: "Hiệu độ âm điện = 3.16 - 1.31 = 1.85 (> 1.7) => Liên kết Ion." },
+        { id: 3, question: "Liên kết ba trong phân tử Nitrogen (N₂) gồm những thành phần nào?", options: ["1 liên kết σ và 2 liên kết π", "2 liên kết σ và 1 liên kết π", "3 liên kết σ", "3 liên kết π"], correct: 0, explanation: "Liên kết ba luôn gồm 1 liên kết sigma (σ) bền vững và 2 liên kết pi (π) kém bền hơn." },
+        { id: 4, question: "So sánh độ bền liên kết (năng lượng liên kết) của các đơn chất Halogen: Cl₂, Br₂, I₂. Chọn thứ tự đúng (từ lớn đến nhỏ).", options: ["I₂ > Br₂ > Cl₂", "Br₂ > Cl₂ > I₂", "Cl₂ > Br₂ > I₂", "Cl₂ > I₂ > Br₂"], correct: 2, explanation: "Theo bảng 12.2 SGK: E(Cl-Cl)=243, E(Br-Br)=193, E(I-I)=151. Vậy Cl₂ bền nhất." },
+        { id: 5, question: "Liên kết cộng hóa trị không phân cực thường được hình thành giữa:", options: ["Hai nguyên tử kim loại điển hình.", "Hai nguyên tử phi kim giống nhau.", "Một kim loại điển hình và một phi kim điển hình.", "Hai nguyên tử phi kim khác hẳn nhau về độ âm điện."], correct: 1, explanation: "Hai nguyên tử giống nhau có hiệu độ âm điện = 0 (< 0.4), nên cặp electron dùng chung không bị lệch." }
+    ];
+
+    // --- STATE ---
+    let currentMolecule = 'Cl2';
+    let simStep = 0;
+    let userAnswers = {};
+    let isQuizSubmitted = false;
+
+    // --- KHỞI TẠO ---
+    document.addEventListener('DOMContentLoaded', () => {
+        lucide.createIcons();
+        initSim();
+        initCalc();
+        initQuiz();
+    });
+
+    // --- TAB LOGIC ---
+    function switchTab(tabId) {
+        document.querySelectorAll('.section-content').forEach(el => el.classList.add('hidden'));
+        document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+        
+        document.querySelectorAll('.tab-btn').forEach(el => {
+            el.classList.remove('active', 'text-blue-600', 'border-b-4', 'border-blue-600', 'bg-blue-50');
+            el.classList.add('text-gray-500');
+        });
+        const activeBtn = document.getElementById(`btn-${tabId}`);
+        activeBtn.classList.add('active', 'text-blue-600', 'border-b-4', 'border-blue-600', 'bg-blue-50');
+        activeBtn.classList.remove('text-gray-500');
+    }
+
+    // --- SIMULATION LOGIC ---
+    function initSim() {
+        const btnContainer = document.getElementById('molecule-buttons');
+        btnContainer.innerHTML = Object.keys(molecules).map(key => `
+            <button onclick="setMolecule('${key}')" 
+                class="mol-btn px-4 py-2 rounded-full font-semibold transition-colors ${currentMolecule === key ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'}"
+                data-key="${key}">
+                ${molecules[key].name}
+            </button>
+        `).join('');
+        renderSVG();
+    }
+
+    function setMolecule(key) {
+        currentMolecule = key;
+        simStep = 0;
+        updateSimUI();
+    }
+
+    function changeSimStep(delta) {
+        simStep = Math.max(0, Math.min(2, simStep + delta));
+        renderSVG();
+    }
+
+    function updateSimUI() {
+        // Update Buttons
+        document.querySelectorAll('.mol-btn').forEach(btn => {
+            if(btn.dataset.key === currentMolecule) {
+                btn.className = 'mol-btn px-4 py-2 rounded-full font-semibold transition-colors bg-blue-600 text-white';
+            } else {
+                btn.className = 'mol-btn px-4 py-2 rounded-full font-semibold transition-colors bg-gray-200 text-gray-700';
+            }
+        });
+        renderSVG();
+    }
+
+    function renderSVG() {
+        const molData = molecules[currentMolecule];
+        const svgWidth = 400;
+        const svgHeight = 220;
+        const centerY = svgHeight / 2;
+        const centerX = svgWidth / 2;
+        const atomRadius = 55;
+        const electronRadius = 6;
+        
+        const separation = simStep === 0 ? 180 : simStep === 1 ? 120 : 70;
+        const leftCenter = centerX - separation / 2;
+        const rightCenter = centerX + separation / 2;
+
+        // Render Electrons Function
+        const renderElectrons = (isLeft) => {
+            let html = '';
+            const centerX_Atom = isLeft ? leftCenter : rightCenter;
+            const shared = molData.sharedCount;
+            const lone = molData.valence - shared;
+            const atomColor = isLeft ? "#2563eb" : "#dc2626";
+            const loneColor = isLeft ? "#93c5fd" : "#fca5a5";
+
+            // Shared Electrons
+            for (let i = 0; i < shared; i++) {
+                let ex, ey;
+                if (simStep === 2) {
+                    ex = centerX + (isLeft ? -8 : 8);
+                    const spacing = 18;
+                    const startY = centerY - ((shared - 1) * spacing) / 2;
+                    ey = startY + i * spacing;
+                } else {
+                    const baseAngle = isLeft ? 0 : Math.PI;
+                    const spread = 0.3;
+                    const angle = baseAngle + (i - (shared-1)/2) * spread;
+                    ex = centerX_Atom + Math.cos(angle) * atomRadius;
+                    ey = centerY + Math.sin(angle) * atomRadius;
+                }
+                html += `<circle cx="${ex}" cy="${ey}" r="${electronRadius}" fill="${atomColor}" stroke="white" stroke-width="2" />`;
+            }
+
+            // Lone Electrons
+            for (let i = 0; i < lone; i++) {
+                const startAngle = isLeft ? Math.PI / 2 + 0.5 : -Math.PI / 2 + 0.5;
+                const endAngle = isLeft ? 3 * Math.PI / 2 - 0.5 : Math.PI / 2 - 0.5;
+                const totalRange = endAngle - startAngle;
+                const angle = lone > 1 ? startAngle + (i / (lone - 1)) * totalRange : (startAngle + endAngle) / 2;
+                const ex = centerX_Atom + Math.cos(angle) * atomRadius;
+                const ey = centerY + Math.sin(angle) * atomRadius;
+                html += `<circle cx="${ex}" cy="${ey}" r="${electronRadius}" fill="${loneColor}" />`;
+            }
+            return html;
+        };
+
+        const leftElectrons = renderElectrons(true);
+        const rightElectrons = renderElectrons(false);
+
+        const svgContent = `
+            <svg width="100%" height="${svgHeight}" viewBox="0 0 ${svgWidth} ${svgHeight}" style="overflow: visible;">
+                <!-- Left Atom -->
+                <g>
+                    <circle cx="${leftCenter}" cy="${centerY}" r="${atomRadius}" fill="none" stroke="${molData.stroke}" stroke-width="1" stroke-dasharray="4 2" opacity="0.6" />
+                    <circle cx="${leftCenter}" cy="${centerY}" r="24" fill="${molData.color}" stroke="${molData.stroke}" stroke-width="2" />
+                    <text x="${leftCenter}" y="${centerY}" dy=".35em" text-anchor="middle" fill="${molData.stroke}" font-weight="bold" font-size="16">${molData.atomSymbol}</text>
+                    ${leftElectrons}
+                </g>
+                <!-- Right Atom -->
+                <g>
+                    <circle cx="${rightCenter}" cy="${centerY}" r="${atomRadius}" fill="none" stroke="#b91c1c" stroke-width="1" stroke-dasharray="4 2" opacity="0.6" />
+                    <circle cx="${rightCenter}" cy="${centerY}" r="24" fill="#ffe4e6" stroke="#b91c1c" stroke-width="2" />
+                    <text x="${rightCenter}" y="${centerY}" dy=".35em" text-anchor="middle" fill="#b91c1c" font-weight="bold" font-size="16">${molData.atomSymbol}</text>
+                    ${rightElectrons}
+                </g>
+                ${simStep === 2 ? `
+                <rect x="${centerX - 18}" y="${centerY - (molData.sharedCount * 10 + 10)}" width="36" height="${molData.sharedCount * 20 + 20}" rx="8" fill="none" stroke="#eab308" stroke-width="2" stroke-dasharray="4" class="animate-pulse" />
+                ` : ''}
+            </svg>
+        `;
+
+        document.getElementById('svg-wrapper').innerHTML = svgContent;
+        
+        // Update Text
+        const statusText = simStep === 0 ? "1. Hai nguyên tử ở trạng thái riêng biệt." : simStep === 1 ? "2. Các nguyên tử tiến lại gần nhau..." : `3. Đã hình thành ${molData.type}`;
+        document.getElementById('sim-status-text').innerText = statusText;
+        document.getElementById('sim-description').innerText = molData.desc;
+        
+        // Update Buttons Disabled State
+        document.getElementById('btn-sim-prev').disabled = simStep === 0;
+        document.getElementById('btn-sim-next').disabled = simStep === 2;
+        document.getElementById('btn-sim-next').innerText = simStep === 2 ? "Hoàn thành" : "Tiếp tục";
+    }
+
+    // --- CALCULATOR LOGIC ---
+    function initCalc() {
+        const opts = Object.keys(electronegativityData).map(el => `<option value="${el}">${el} (χ = ${electronegativityData[el]})</option>`).join('');
+        const s1 = document.getElementById('select-elem1');
+        const s2 = document.getElementById('select-elem2');
+        s1.innerHTML = opts;
+        s2.innerHTML = opts;
+        s2.value = 'Cl'; // Default
+        calculatePolarity();
+    }
+
+    function calculatePolarity() {
+        const e1 = document.getElementById('select-elem1').value;
+        const e2 = document.getElementById('select-elem2').value;
+        const v1 = electronegativityData[e1];
+        const v2 = electronegativityData[e2];
+        const diff = Math.abs(v1 - v2).toFixed(2);
+        
+        const diffEl = document.getElementById('calc-diff');
+        const typeEl = document.getElementById('calc-type');
+        const adviceEl = document.getElementById('calc-advice');
+        const indicator = document.getElementById('calc-indicator');
+
+        diffEl.innerText = diff;
+
+        let typeText, colorClass, adviceText;
+        if (diff < 0.4) {
+            typeText = "Cộng hóa trị KHÔNG phân cực";
+            colorClass = "text-green-600";
+            adviceText = "Cặp electron dùng chung nằm chính giữa 2 nguyên tử.";
+        } else if (diff < 1.7) {
+            typeText = "Cộng hóa trị PHÂN CỰC";
+            colorClass = "text-orange-600";
+            adviceText = `Cặp electron bị hút lệch về phía ${v1 > v2 ? e1 : e2} (độ âm điện lớn hơn).`;
+        } else {
+            typeText = "Liên kết ION";
+            colorClass = "text-red-600";
+            adviceText = `Electron chuyển hẳn từ ${v1 < v2 ? e1 : e2} sang ${v1 > v2 ? e1 : e2}.`;
+        }
+
+        typeEl.className = `text-xl font-bold uppercase mb-4 ${colorClass}`;
+        typeEl.innerText = typeText;
+        adviceEl.innerText = adviceText;
+
+        // Indicator Position (approx scaling)
+        let percent = Math.min(diff * 40, 98);
+        indicator.style.left = `${percent}%`;
+    }
+
+    // --- QUIZ LOGIC ---
+    function initQuiz() {
+        const container = document.getElementById('quiz-container');
+        container.innerHTML = quizQuestions.map((q, idx) => `
+            <div class="border-b pb-6 last:border-0" id="q-block-${q.id}">
+                <p class="font-semibold text-gray-800 mb-3">Câu ${idx + 1}: ${q.question}</p>
+                <div class="space-y-2">
+                    ${q.options.map((opt, oIdx) => `
+                        <button onclick="selectAnswer(${q.id}, ${oIdx})" 
+                            id="opt-${q.id}-${oIdx}"
+                            class="quiz-opt-btn w-full text-left p-3 rounded border transition-colors bg-white border-gray-200 hover:bg-gray-50">
+                            ${String.fromCharCode(65 + oIdx)}. ${opt}
+                        </button>
+                    `).join('')}
+                </div>
+                <div id="explain-${q.id}" class="hidden mt-3 text-sm text-gray-600 bg-gray-50 p-3 rounded">
+                    <span class="font-bold text-green-600">Giải thích: </span> ${q.explanation}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function selectAnswer(qId, oIdx) {
+        if (isQuizSubmitted) return;
+        userAnswers[qId] = oIdx;
+        
+        // Update UI for selection
+        document.querySelectorAll(`#q-block-${qId} .quiz-opt-btn`).forEach((btn, idx) => {
+            if (idx === oIdx) {
+                btn.className = "quiz-opt-btn w-full text-left p-3 rounded border transition-colors bg-blue-100 border-blue-500 text-blue-900";
+            } else {
+                btn.className = "quiz-opt-btn w-full text-left p-3 rounded border transition-colors bg-white border-gray-200 hover:bg-gray-50";
+            }
+        });
+    }
+
+    function submitQuiz() {
+        if (Object.keys(userAnswers).length < quizQuestions.length) {
+            alert("Vui lòng trả lời hết các câu hỏi trước khi nộp bài!");
+            return;
+        }
+        
+        isQuizSubmitted = true;
+        let score = 0;
+
+        quizQuestions.forEach(q => {
+            const userAns = userAnswers[q.id];
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+
+            // Show explanation
+            document.getElementById(`explain-${q.id}`).classList.remove('hidden');
+
+            // Highlight Correct/Wrong
+            document.querySelectorAll(`#q-block-${q.id} .quiz-opt-btn`).forEach((btn, idx) => {
+                if (idx === q.correct) {
+                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+                    btn.classList.remove('bg-white', 'hover:bg-gray-50', 'bg-blue-100', 'text-blue-900');
+                } else if (idx === userAns && !isCorrect) {
+                    btn.classList.add('bg-red-100', 'border-red-500', 'text-red-800');
+                    btn.classList.remove('bg-blue-100', 'text-blue-900');
+                }
+            });
+        });
+
+        // Show Result Section
+        document.getElementById('quiz-footer').classList.add('hidden');
+        const resDiv = document.getElementById('quiz-result');
+        resDiv.classList.remove('hidden');
+        document.getElementById('quiz-score').innerText = `${score} / ${quizQuestions.length}`;
+        document.getElementById('quiz-feedback').innerText = score === quizQuestions.length ? "Xuất sắc! Bạn đã nắm vững kiến thức." : "Hãy xem lại giải thích các câu sai nhé!";
+        
+        // Show Reset Button
+        document.getElementById('btn-reset-quiz').classList.remove('hidden');
+    }
+
+    function resetQuiz() {
+        userAnswers = {};
+        isQuizSubmitted = false;
+        document.getElementById('quiz-footer').classList.remove('hidden');
+        document.getElementById('quiz-result').classList.add('hidden');
+        document.getElementById('btn-reset-quiz').classList.add('hidden');
+        initQuiz(); // Re-render clean quiz
+    }
+
+</script>
+</body>
+</html>
